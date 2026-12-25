@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+:root {
+  /* Heritage Luxury Dark-Mode Palette anchored by attached scheme */
+  --bg-obsidian: #120B09;
+  --bg-espresso: #1B110E;
+  --bg-walnut: #261813;
+  --bg-walnut-elevated: #311F18;
+
+  --warm-ivory: #F3E8DA;
+  --cream-white: #E8DDD2;
+  --wine-burgundy: #6B1F27;
+  --wine-burgundy-bright: #8A2933;
+  --wine-burgundy-deep: #4A1319;
+  --dark-walnut: #3B2419;
+  --mocha-brown: #6B4A32;
+  --antique-brass: #B08A4D;
+  --muted-olive: #556149;
+  --muted-olive-light: #A5B893;
+
+  --ink-primary: #F7EFE5;
+  --ink-secondary: #D8C7B7;
+  --ink-muted: #AC9785;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+  }
+
+  body {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-obsidian);
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% 0%, rgba(107, 31, 39, 0.28), transparent 62%),
+      radial-gradient(ellipse 70% 40% at 15% 45%, rgba(176, 138, 77, 0.08), transparent 58%),
+      radial-gradient(ellipse 80% 50% at 85% 88%, rgba(107, 31, 39, 0.16), transparent 62%);
+    background-attachment: fixed;
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(138, 41, 51, 0.45);
+    color: #FCF7F0;
+  }
+}
+
+.font-display-en {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Elevated dark smoked-walnut card (zero cream-on-cream monotony) */
+.card-luxury-dark {
+  background: linear-gradient(165deg, rgba(46, 29, 22, 0.94) 0%, rgba(29, 18, 14, 0.98) 100%);
+  border: 1px solid rgba(243, 232, 218, 0.12);
+  box-shadow:
+    0 18px 40px -14px rgba(0, 0, 0, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(243, 232, 218, 0.14);
+}
+
+.card-luxury-dark-selected {
+  background: linear-gradient(165deg, rgba(62, 34, 28, 0.96) 0%, rgba(36, 21, 16, 0.99) 100%);
+  border: 1.5px solid rgba(243, 232, 218, 0.55);
+  box-shadow:
+    0 22px 48px -12px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(176, 138, 77, 0.3),
+    inset 0 1px 0 rgba(243, 232, 218, 0.28);
+}
+
+/* Featured Wine Burgundy Velvet card */
+.card-luxury-burgundy {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(162, 48, 60, 0.42) 0%, transparent 56%),
+    linear-gradient(160deg, #5A1820 0%, #3E1217 55%, #24110E 100%);
+  border: 1px solid rgba(243, 232, 218, 0.22);
+  box-shadow:
+    0 20px 44px -12px rgba(0, 0, 0, 0.68),
+    0 6px 20px rgba(107, 31, 39, 0.32),
+    inset 0 1px 0 rgba(243, 232, 218, 0.24);
+}
+
+.card-luxury-burgundy-selected {
+  background:
+    radial-gradient(circle at 80% 14%, rgba(182, 56, 70, 0.52) 0%, transparent 56%),
+    linear-gradient(160deg, #6E1E27 0%, #48151B 52%, #291310 100%);
+  border: 1.5px solid rgba(243, 232, 218, 0.72);
+  box-shadow:
+    0 26px 56px -12px rgba(0, 0, 0, 0.78),
+    0 10px 26px rgba(107, 31, 39, 0.42),
+    inset 0 1px 0 rgba(243, 232, 218, 0.38);
+}
+
+/* Crisp Warm Ivory contrast spotlight card (used sparingly for dramatic contrast!) */
+.card-luxury-ivory {
+  background: linear-gradient(165deg, #FCF7F1 0%, #F3E8DA 65%, #E8DDD2 100%);
+  border: 1px solid rgba(243, 232, 218, 0.65);
+  box-shadow:
+    0 20px 44px -14px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* High-contrast recessed track */
+.surface-track {
+  background: rgba(14, 9, 7, 0.78);
+  border: 1px solid rgba(243, 232, 218, 0.14);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Unmistakable high-contrast Wine Burgundy primary button */
+.btn-burgundy {
+  background: linear-gradient(160deg, #912B36 0%, #6B1F27 54%, #4D151B 100%);
+  color: #FCF7F0;
+  border: 1px solid rgba(243, 232, 218, 0.28);
+  box-shadow:
+    0 10px 24px -6px rgba(107, 31, 39, 0.62),
+    0 2px 8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 240, 232, 0.32),
+    inset 0 -2px 0 rgba(36, 9, 12, 0.42);
+  transition: transform 170ms cubic-bezier(0.16, 1, 0.3, 1), filter 170ms ease, box-shadow 170ms ease;
+}
+
+.btn-burgundy:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.08);
+}
+
+.btn-burgundy:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Crisp Warm Ivory button for dark luxury panels */
+.btn-ivory-solid {
+  background: linear-gradient(160deg, #FFFFFF 0%, #F3E8DA 60%, #E5D6C5 100%);
+  color: #2A140F;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 12px 26px -6px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 0 rgba(107, 74, 50, 0.22);
+  transition: transform 170ms cubic-bezier(0.16, 1, 0.3, 1), filter 170ms ease;
+}
+
+.btn-ivory-solid:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.03);
+}
+
+.btn-ivory-solid:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* High-contrast outline button on dark surfaces */
+.btn-outline-ivory {
+  background: rgba(243, 232, 218, 0.08);
+  color: #F7EFE5;
+  border: 1px solid rgba(243, 232, 218, 0.34);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(243, 232, 218, 0.14);
+  transition: transform 170ms cubic-bezier(0.16, 1, 0.3, 1), background-color 170ms ease, border-color 170ms ease;
+}
+
+.btn-outline-ivory:hover {
+  background: rgba(243, 232, 218, 0.16);
+  border-color: rgba(243, 232, 218, 0.56);
+}
+
+.btn-outline-ivory:active {
+  transform: scale(0.985);
+}
+
+.editorial-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.editorial-divider::before,
+.editorial-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(176, 138, 77, 0.35) 50%,
+    rgba(243, 232, 218, 0.32) 100%
+  );
+}
+
+.editorial-divider::after {
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    rgba(176, 138, 77, 0.35) 50%,
+    rgba(243, 232, 218, 0.32) 100%
+  );
+}
+
+/* --- 3D Luxury Hero Motion Graphics (GPU Compositor Only) --- */
+@keyframes heroFloat3D {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotateZ(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotateZ(0.8deg);
+  }
+}
+
+@keyframes heroGlowPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+@keyframes heroOrbitSlow {
+  from {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@keyframes heroOrbitReverse {
+  from {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(0deg);
+  }
+}
+
+@keyframes heroSheen {
+  0% {
+    transform: translateX(130%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.28;
+  }
+  45% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heroParticleDrift {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.8);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(0, -48px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-float-3d {
+  animation: heroFloat3D 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-glow-pulse {
+  animation: heroGlowPulse 5.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orbit-slow {
+  animation: heroOrbitSlow 22s linear infinite;
+  will-change: transform;
+}
+
+.hero-orbit-reverse {
+  animation: heroOrbitReverse 28s linear infinite;
+  will-change: transform;
+}
+
+.hero-sheen {
+  animation: heroSheen 6.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-particle {
+  animation: heroParticleDrift var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.hero-rise {
+  animation: heroRise 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-rise-delay-1 {
+  animation-delay: 90ms;
+}
+
+.hero-rise-delay-2 {
+  animation-delay: 180ms;
+}
+
+.card-lift {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float-3d,
+  .hero-glow-pulse,
+  .hero-orbit-slow,
+  .hero-orbit-reverse,
+  .hero-sheen,
+  .hero-particle,
+  .hero-rise,
+  .card-lift,
+  .btn-burgundy,
+  .btn-ivory-solid,
+  .btn-outline-ivory {
+    animation: none;
+    transition: none;
+  }
+  .card-lift:hover,
+  .btn-burgundy:hover,
+  .btn-ivory-solid:hover {
+    transform: none;
+  }
+}
+
+.luxury-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+.luxury-scroll::-webkit-scrollbar-track {
+  background: rgba(243, 232, 218, 0.06);
+  border-radius: 999px;
+}
+
+.luxury-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #6B1F27, #B08A4D);
+  border-radius: 999px;
+}

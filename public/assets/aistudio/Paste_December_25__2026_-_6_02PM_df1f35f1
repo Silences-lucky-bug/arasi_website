@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>پیشنهاد طراحی فروشگاه اختصاصی | Arasi Cosmetics</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fcf8f9;
+      --card: #ffffff;
+      --text: #221317;
+      --muted: #6f565d;
+      --primary: #7d112d;       /* آلبالویی اصلی آراسی */
+      --primary-mid: #9b1b3c;   /* آلبالویی روشن‌تر */
+      --primary-dark: #4f081b;  /* آلبالویی تیره */
+      --primary-light: #faedf0; /* صورتی آلبالویی خیلی ملایم */
+      --border: #edd8de;
+      --gold: #c69a5b;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --shadow: 0 8px 26px rgba(125, 17, 45, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 108px;
+      font-size: 14px;
+    }
+
+    /* Hero Header with Cherry Gradient + Luxury Visual */
+    .hero {
+      background: linear-gradient(140deg, #320410 0%, #5e0b22 48%, #8d1736 100%);
+      color: #fff;
+      padding: 20px 18px 22px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 10px 28px rgba(82, 8, 27, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(198, 154, 91, 0.22);
+      border: 1px solid rgba(255, 224, 178, 0.38);
+      color: #ffe8c7;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 18.5px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .hero p {
+      font-size: 12px;
+      color: rgba(255, 240, 244, 0.88);
+    }
+
+    .hero-art {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 70%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 14px 14px 10px;
+      background: #f1e3e7;
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(125, 17, 45, 0.1);
+    }
+
+    .container {
+      padding: 6px 14px 20px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-dark);
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 18px;
+      background: linear-gradient(180deg, var(--primary-mid), var(--gold));
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Visual Showcase Card */
+    .showcase-card {
+      background: linear-gradient(135deg, #fff 0%, #fdf3f5 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(125, 17, 45, 0.05);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .visual-tile {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .visual-img-box {
+      height: 92px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-studio {
+      background: radial-gradient(circle at center, #ffffff 30%, #f5ecee 100%);
+      border: 1px solid #f0e3e6;
+    }
+
+    .bg-ai-scene {
+      background: linear-gradient(135deg, #54091d 0%, #9b1b3c 60%, #d49b6a 100%);
+    }
+
+    .visual-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(34, 19, 23, 0.72);
+      color: #fff;
+    }
+
+    .visual-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .visual-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .swatch-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px dashed #dfbfc7;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-size: 11.5px;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #cbb3b9;
+    }
+
+    /* Package Cards */
+    .pkg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pkg-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .pkg-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #fff 0%, #fcf4f6 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .pkg-popular {
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(125, 17, 45, 0.25);
+    }
+
+    .pkg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .pkg-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pkg-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pkg-price {
+      text-align: left;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .pkg-price span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      display: block;
+    }
+
+    .pkg-features {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .pkg-features li {
+      font-size: 12.5px;
+      color: #3a272c;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .pkg-features li::before {
+      content: '✓';
+      color: var(--primary);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Options & Add-ons */
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 6px;
+      border-bottom: 1px solid #f6eaed;
+      cursor: pointer;
+      gap: 10px;
+    }
+
+    .option-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .option-left input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .option-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .option-price {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+      background: var(--primary-light);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .option-price.discount {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    /* Form inputs */
+    .input-group { margin-bottom: 10px; }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid #f4e6ea;
+    }
+
+    th:first-child, td:first-child {
+      text-align: right;
+      font-weight: 700;
+      position: sticky;
+      right: 0;
+      background: var(--card);
+      z-index: 1;
+      border-left: 1px solid #f4e6ea;
+      min-width: 135px;
+    }
+
+    thead th {
+      background: #faedf0;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    thead th:first-child { background: #faedf0; }
+
+    .roadmap-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin: 3px;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 50;
+      box-shadow: 0 -6px 22px rgba(82, 8, 27, 0.08);
+    }
+
+    .total-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .total-amount {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(125, 17, 45, 0.32);
+    }
+
+    .submit-btn:active { transform: scale(0.98); }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <header class="hero">
+    <div class="hero-flex">
+      <div class="hero-text">
+        <div class="brand-badge">پیشنهاد اختصاصی Python / Django (بدون وردپرس)</div>
+        <h1>فروشگاه اینترنتی Arasi Cosmetics</h1>
+        <p>طراحی اختصاصی با هویت آلبالویی برند آراسی؛ مقایسه کامل بسته‌ها و انتخاب آنلاین</p>
+      </div>
+      <!-- تصویرسازی وکتور لوکس محصولات آرایشی (بدون نیاز به لینک خارجی) -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="68" height="68" fill="none">
+          <!-- شیشه سرم -->
+          <rect x="14" y="30" width="22" height="36" rx="5" fill="#fff" fill-opacity="0.92"/>
+          <rect x="18" y="42" width="14" height="16" rx="2" fill="#7d112d"/>
+          <rect x="20" y="22" width="10" height="8" rx="2" fill="#e5c185"/>
+          <path d="M25 13C25 13 22 19 22 22H28C28 19 25 13 25 13Z" fill="#ffdca8"/>
+          <!-- رژلب آلبالویی -->
+          <rect x="44" y="40" width="18" height="26" rx="3" fill="#2b0610" stroke="#e5c185" stroke-width="1.5"/>
+          <rect x="46" y="33" width="14" height="7" rx="1.5" fill="#e5c185"/>
+          <path d="M48 33V20C48 17 58 14 58 19V33H48Z" fill="#c71f49"/>
+          <circle cx="62" cy="18" r="2" fill="#ffe8c7"/>
+          <circle cx="15" cy="18" r="1.5" fill="#ffe8c7"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('builder', this)">انتخاب بسته و محاسبه قیمت</button>
+    <button class="tab-btn" onclick="switchTab('compare', this)">مقایسه کامل و تفکیک مالی</button>
+  </div>
+
+  <main class="container">
+    <!-- TAB 1: BUILDER -->
+    <section id="tab-builder" class="tab-panel active">
+
+      <!-- بخش نمایش بصری سطوح تصویر و نمونه المان آرایشی -->
+      <div class="showcase-card">
+        <div style="font-size:13px; font-weight:800; color:var(--primary-dark);">
+          پیش‌نمایش سبک بصری و سطوح ادیت تصاویر AI برای Arasi
+        </div>
+        <div class="showcase-grid">
+          <div class="visual-tile">
+            <div class="visual-img-box bg-studio">
+              <span class="visual-tag">سطح ۱</span>
+              <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+                <rect x="20" y="24" width="24" height="30" rx="5" fill="#7d112d"/>
+                <rect x="24" y="33" width="16" height="12" rx="2" fill="#fff"/>
+                <rect x="25" y="16" width="14" height="8" rx="2" fill="#c69a5b"/>
+                <ellipse cx="32" cy="57" rx="14" ry="2.5" fill="#e6d3d8"/>
+              </svg>
+            </div>
+            <div class="visual-title">ادیت استودیویی تمیز</div>
+            <div class="visual-sub">حذف پس‌زمینه، نورپردازی و حفظ لیبل</div>
+          </div>
+
+          <div class="visual-tile">
+            <div class="visual-img-box bg-ai-scene">
+              <span class="visual-tag">سطح ۲ (AI)</span>
+              <svg viewBox="0 0 64 64" width="58" height="58" fill="none">
+                <circle cx="48" cy="18" r="10" fill="#ffe2b8" fill-opacity="0.25"/>
+                <rect x="21" y="25" width="22" height="28" rx="4" fill="#fff"/>
+                <rect x="24" y="33" width="16" height="12" rx="2" fill="#7d112d"/>
+                <rect x="26" y="18" width="12" height="7" rx="2" fill="#c69a5b"/>
+                <path d="M12 52C18 46 24 52 32 48C40 44 46 52 54 48" stroke="#ffe2b8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="visual-title">تصویر تبلیغاتی AI</div>
+            <div class="visual-sub">صحنه‌سازی لوکس با تم آلبالویی</div>
+          </div>
+        </div>
+
+        <div class="swatch-preview">
+          <span><b>نمونه انتخاب رنگ محصول آرایشی در سایت:</b> رژلب کد ۰۴</span>
+          <div class="swatches">
+            <span class="swatch" style="background:#7d112d;" title="آلبالویی آراسی"></span>
+            <span class="swatch" style="background:#b83353;" title="زرشکی روشن"></span>
+            <span class="swatch" style="background:#c97b78;" title="نود رز"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">۱. انتخاب پکیج پایه</div>
+
+      <div class="pkg-list">
+        <!-- Economic -->
+        <div class="pkg-card" data-pkg="economic" onclick="selectPackage('economic')">
+          <div class="pkg-header">
+            <div>
+              <div class="pkg-name">بسته اقتصادی</div>
+              <div class="pkg-sub">شروع سریع، تمیز و کامل</div>
+            </div>
+            <div class="pkg-price">۹۰,۰۰۰,۰۰۰ <span>تومان</span></div>
+          </div>
+          <ul class="pkg-features">
+            <li>زیرساخت اختصاصی Python / Django + دیتابیس PostgreSQL</li>
+            <li>۱ درگاه بانکی + آماده‌سازی سبد برای اقساط + راهنمای ای‌نماد</li>
+            <li>ورود با OTP پیامکی + پیامک تایید خرید + جستجوی فارسی/عربی</li>
+            <li>تنوع آرایشی (تا ۳ مدل)، رزرو ۱۵ دقیقه‌ای موجودی و هشدار پنل</li>
+            <li>ادیت AI برای <b>۱۰ محصول</b> + ۲ تصویر تبلیغاتی + ۱ بنر و ۲ گرافیک</li>
+            <li><b>۱ ماه</b> پشتیبانی فنی رایگان + تحویل سورس‌کد پس از تسویه</li>
+          </ul>
+        </div>
+
+        <!-- Standard -->
+        <div class="pkg-card selected" data-pkg="standard" onclick="selectPackage('standard')">
+          <div class="pkg-popular">پیشنهاد ویژه</div>
+          <div class="pkg-header">
+            <div>
+              <div class="pkg-name">بسته استاندارد</div>
+              <div class="pkg-sub">مناسب برندهای جدی آرایشی</div>
+            </div>
+            <div class="pkg-price">۱۱۰,۰۰۰,۰۰۰ <span>تومان</span></div>
+          </div>
+          <ul class="pkg-features">
+            <li>طراحی اختصاصی با تم آلبالویی آراسی + فیلتر نوع پوست و دایره رنگی (Swatch)</li>
+            <li>درگاه بانکی + اتصال <b>۱ سرویس اقساطی (دیجی‌پی یا اسنپ‌پی)</b></li>
+            <li>ثبت و پیگیری کامل فنی ای‌نماد + چاپ فاکتور و لیبل پستی</li>
+            <li>فیلد قیمت خرید و <b>گزارش سود ناخالص</b> + <b>ربات تلگرام مدیر</b></li>
+            <li>ادیت AI برای <b>۳۵ محصول</b> + ۱۰ تصویر تبلیغاتی + بارگذاری ۳۰ محصول</li>
+            <li><b>۳ ماه</b> پشتیبانی فنی رایگان + سورس‌کد پس از تسویه</li>
+          </ul>
+        </div>
+
+        <!-- Complete -->
+        <div class="pkg-card" data-pkg="complete" onclick="selectPackage('complete')">
+          <div class="pkg-header">
+            <div>
+              <div class="pkg-name">بسته کامل VIP</div>
+              <div class="pkg-sub">اتوماسیون کامل فروش و محتوای ۱۰۰ محصول</div>
+            </div>
+            <div class="pkg-price">۱۳۰,۰۰۰,۰۰۰ <span>تومان</span></div>
+          </div>
+          <ul class="pkg-features">
+            <li>طراحی لوکس + پیشنهاد روتین پوستی + دکمه «موجود شد خبرم کن»</li>
+            <li>اتصال کامل <b>هر دو سرویس دیجی‌پی و اسنپ‌پی</b> + اتصال <b>ترب و ایمالز</b></li>
+            <li>کنترل <b>تاریخ انقضا</b> + هشدار پیامکی/تلگرامی موجودی و انقضا</li>
+            <li>اتوماسیون پیامک (سبد رهاشده، تولد، تخفیف خرید دوم، یادآوری ۶۰ روزه)</li>
+            <li>ادیت AI <b>کل ۱۰۰ محصول</b> + ۲۵ تصویر تبلیغاتی + ورود کل ۱۰۰ محصول</li>
+            <li><b>۶ ماه</b> پشتیبانی VIP + ورود دومرحله‌ای مدیر (۲FA) و بکاپ ابری</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-title">۲. تنظیمات و افزودنی‌های اختیاری</div>
+      <div id="addons-container" class="box"></div>
+
+      <div class="section-title">۳. اطلاعات تایید نهایی</div>
+      <div class="box">
+        <div class="input-group">
+          <label>نام کارفرما / نماینده برند Arasi Cosmetics</label>
+          <input type="text" id="client-name" placeholder="مثلاً: سرکار خانم / جناب آقای ..." />
+        </div>
+        <div class="input-group">
+          <label>توضیحات یا درخواست خاص (اختیاری)</label>
+          <textarea id="client-note" rows="2" placeholder="مثلاً: کد رنگ آلبالویی مدنظر، زمان مناسب برای جلسه و..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPARE & FINANCIAL -->
+    <section id="tab-compare" class="tab-panel">
+      <div class="section-title">مقایسه کامل امکانات سه بسته</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>قابلیت / خدمت</th>
+              <th>اقتصادی (۹۰ م)</th>
+              <th>استاندارد (۱۱۰ م)</th>
+              <th>کامل VIP (۱۳۰ م)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>زیرساخت اختصاصی Python/Django</td><td>✅ کامل</td><td>✅ کامل</td><td>✅ کامل</td></tr>
+            <tr><td>طراحی UI/UX با تم آلبالویی</td><td>استاندارد تمیز</td><td>اختصاصی آراسی</td><td>اختصاصی لوکس</td></tr>
+            <tr><td>تنوع آرایشی (رنگ/حجم)</td><td>تا ۳ مدل ساده</td><td>دایره رنگی کامل</td><td>کامل + روتین پوستی</td></tr>
+            <tr><td>درگاه بانکی</td><td>۱ درگاه</td><td>اصلی + پشتیبان</td><td>۲ درگاه کامل</td></tr>
+            <tr><td>دیجی‌پی و اسنپ‌پی</td><td>زیرساخت آماده (فاز ۲)</td><td>انتخاب ۱ سرویس</td><td>هر دو سرویس کامل</td></tr>
+            <tr><td>ای‌نماد (e-Namad)</td><td>الزامات فنی + راهنما</td><td>پیگیری فنی کامل</td><td>کامل + ترب و ایمالز</td></tr>
+            <tr><td>پیامک OTP و بازاریابی</td><td>OTP + تایید خرید</td><td>+ وضعیت و کد رهگیری</td><td>+ سبد رهاشده/تولد/۶۰ روزه</td></tr>
+            <tr><td>انبارداری، سود و انقضا</td><td>رزرو ۱۵دقیقه + هشدار پنل</td><td>+ گزارش سود + ربات تلگرام</td><td>+ کنترل انقضا + هشدار پیامکی</td></tr>
+            <tr><td>ادیت تصاویر AI (سطح ۱)</td><td>۱۰ محصول</td><td>۳۵ محصول</td><td>۱۰۰ محصول کامل</td></tr>
+            <tr><td>تصاویر تبلیغاتی AI (سطح ۲)</td><td>۲ تصویر شاخص</td><td>۱۰ محصول</td><td>۲۵ محصول</td></tr>
+            <tr><td>بنر و گرافیک سایت</td><td>۱ بنر + ۲ گرافیک</td><td>۲ بنر + ۴ گرافیک</td><td>۲ بنر + ۶ گرافیک + کاور</td></tr>
+            <tr><td>ورود اولیه محصولات</td><td>۵ نمونه + آموزش</td><td>۳۰ محصول با مجری</td><td>کل ۱۰۰ محصول با مجری</td></tr>
+            <tr><td>پشتیبانی فنی مستقیم</td><td>۱ ماه رایگان</td><td>۳ ماه رایگان</td><td>۶ ماه VIP رایگان</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">تفکیک مالی پروژه (به میلیون تومان)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>شرح بخش</th>
+              <th>اقتصادی</th>
+              <th>استاندارد</th>
+              <th>کامل</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>تحلیل، دیتابیس، امنیت و کانفیگ سرور</td><td>۹ م</td><td>۱۰ م</td><td>۱۱ م</td></tr>
+            <tr><td>طراحی UI/UX و توسعه فرانت‌اند</td><td>۲۴ م</td><td>۲۸ م</td><td>۳۲ م</td></tr>
+            <tr><td>بک‌اند Django، تنوع آرایشی، سبد و جستجو</td><td>۲۹ م</td><td>۳۲ م</td><td>۳۴ م</td></tr>
+            <tr><td>پنل، انبارداری، انقضا، سود و فاکتور</td><td>۹ م</td><td>۱۲ م</td><td>۱۴ م</td></tr>
+            <tr><td>درگاه‌ها، دیجی‌پی/اسنپ‌پی و ای‌نماد</td><td>۶ م</td><td>۸ م</td><td>۱۱ م</td></tr>
+            <tr><td>پیامک OTP، اتوماسیون و ربات تلگرام</td><td>۵ م</td><td>۷ م</td><td>۹ م</td></tr>
+            <tr><td>بنرها، ادیت تصاویر AI و ورود محصول</td><td>۴ م</td><td>۸ م</td><td>۱۳ م</td></tr>
+            <tr><td>تست نهایی، سئو فنی، استقرار و پشتیبانی</td><td>۴ م</td><td>۵ م</td><td>۶ م</td></tr>
+            <tr style="background:#faedf0;font-weight:900;color:var(--primary-dark);">
+              <td>جمع کل (میلیون تومان)</td><td>۹۰ م</td><td>۱۱۰ م</td><td>۱۳۰ م</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">نقشه راه فازهای آینده (خارج از فاز اول)</div>
+      <div class="box">
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+          به لطف معماری پایتون/جنگو، این قابلیت‌ها در فازهای بعدی قابل اضافه شدن هستند:
+        </p>
+        <span class="roadmap-pill">چت‌بات AI مشاور پوست ۲۴ ساعته</span>
+        <span class="roadmap-pill">تست مجازی رنگ رژلب (AR)</span>
+        <span class="roadmap-pill">اتصال به هلو/سپیدار و سامانه مودیان</span>
+        <span class="roadmap-pill">جستجوی محصول با تصویر</span>
+        <span class="roadmap-pill">موتور قوانین بدون کد و رقیب‌کاوی</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <div>
+      <div class="total-label">مبلغ نهایی انتخابی شما:</div>
+      <div id="total-price" class="total-amount">۱۱۰,۰۰۰,۰۰۰ تومان</div>
+    </div>
+    <button class="submit-btn" onclick="submitProposal()">ارسال انتخاب در تلگرام ✈️</button>
+  </div>
+
+  <script>
+    // ========================================================
+    // تنظیمات مهم: آیدی تلگرام خودتان را بدون @ اینجا بنویسید
+    const DEVELOPER_USERNAME = "YOUR_TELEGRAM_USERNAME";
+    // ========================================================
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const packages = {
+      economic: {
+        name: "بسته اقتصادی",
+        basePrice: 90000000,
+        addons: [
+          { id: "eco_img35", type: "checkbox", title: "افزایش ادیت AI به ۳۵ محصول", desc: "به‌جای ۱۰ محصول پایه", price: 3000000 },
+          { id: "eco_bnpl", type: "checkbox", title: "اتصال کامل ۱ درگاه اقساطی (دیجی‌پی یا اسنپ‌پی)", desc: "به‌جای آماده‌سازی پایه", price: 6000000 },
+          { id: "eco_entry", type: "checkbox", title: "ورود اطلاعات کل ۱۰۰ محصول توسط مجری", desc: "شامل تنوع رنگ و توضیحات", price: 5000000 },
+          { id: "eco_sup3", type: "checkbox", title: "افزایش پشتیبانی فنی به ۳ ماه", desc: "به‌جای ۱ ماه پایه", price: 3000000 }
+        ]
+      },
+      standard: {
+        name: "بسته استاندارد",
+        basePrice: 110000000,
+        addons: [
+          { id: "std_bnpl_choice_dp", type: "radio", group: "std_bnpl", checked: true, title: "درگاه اقساطی انتخابی: دیجی‌پی (شامل بسته)", desc: "جزو هزینه پایه ۱۱۰ میلیونی", price: 0 },
+          { id: "std_bnpl_choice_sp", type: "radio", group: "std_bnpl", checked: false, title: "درگاه اقساطی انتخابی: اسنپ‌پی (شامل بسته)", desc: "جزو هزینه پایه ۱۱۰ میلیونی", price: 0 },
+          { id: "std_bnpl_both", type: "checkbox", title: "افزودن دومین درگاه اقساطی (هر دو دیجی‌پی + اسنپ‌پی)", desc: "اتصال هم‌زمان دو سرویس اعتباری", price: 5000000 },
+          { id: "std_img100", type: "checkbox", title: "ارتقای ادیت AI به کل ۱۰۰ محصول", desc: "به‌جای ۳۵ محصول منتخب", price: 6000000 },
+          { id: "std_entry70", type: "checkbox", title: "بارگذاری ۷۰ محصول باقیمانده توسط مجری", desc: "تکمیل ورود کل ۱۰۰ محصول", price: 3500000 }
+        ]
+      },
+      complete: {
+        name: "بسته کامل VIP",
+        basePrice: 130000000,
+        addons: [
+          { id: "cmp_120_tier", type: "checkbox", title: "تنظیم بودجه ۱۲۰ میلیونی (کاهش تصاویر AI به ۵۰ محصول + ۱۵ تبلیغاتی)", desc: "تمام امکانات فنی کامل حفظ می‌شوند", price: -10000000, isDiscount: true }
+        ]
+      }
+    };
+
+    let currentPkg = "standard";
+
+    function toPersianDigits(str) {
+      const persian = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+      return String(str).replace(/\d/g, d => persian[d]);
+    }
+
+    function formatPrice(num) {
+      return toPersianDigits(num.toLocaleString("en-US")) + " تومان";
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + tabName).classList.add("active");
+    }
+
+    function selectPackage(pkgKey) {
+      currentPkg = pkgKey;
+      document.querySelectorAll(".pkg-card").forEach(card => {
+        card.classList.toggle("selected", card.dataset.pkg === pkgKey);
+      });
+      renderAddons();
+      calculateTotal();
+    }
+
+    function renderAddons() {
+      const container = document.getElementById("addons-container");
+      const list = packages[currentPkg].addons;
+      container.innerHTML = "";
+
+      list.forEach(item => {
+        const label = document.createElement("label");
+        label.className = "option-row";
+
+        const priceText =
+          item.price === 0
+            ? "شامل بسته"
+            : (item.price > 0 ? "+" : "-") + toPersianDigits(Math.abs(item.price).toLocaleString("en-US")) + " ت";
+
+        label.innerHTML = `
+          <div class="option-left">
+            <input
+              type="${item.type}"
+              name="${item.group || item.id}"
+              id="${item.id}"
+              data-price="${item.price}"
+              data-title="${item.title}"
+              ${item.checked ? "checked" : ""}
+              onchange="calculateTotal()"
+            />
+            <div>
+              <div class="option-title">${item.title}</div>
+              <div class="option-desc">${item.desc}</div>
+            </div>
+          </div>
+          <div class="option-price ${item.isDiscount ? "discount" : ""}">${priceText}</div>
+        `;
+        container.appendChild(label);
+      });
+    }
+
+    function calculateTotal() {
+      let total = packages[currentPkg].basePrice;
+      const inputs = document.querySelectorAll("#addons-container input");
+      inputs.forEach(inp => {
+        if (inp.checked) {
+          total += Number(inp.dataset.price);
+        }
+      });
+      document.getElementById("total-price").textContent = formatPrice(total);
+      return total;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 3500);
+    }
+
+    function submitProposal() {
+      const total = calculateTotal();
+      const pkg = packages[currentPkg];
+      const clientName = document.getElementById("client-name").value.trim() || "تاییدشده از تلگرام";
+      const clientNote = document.getElementById("client-note").value.trim();
+
+      const selectedAddons = [];
+      document.querySelectorAll("#addons-container input").forEach(inp => {
+        if (inp.checked) {
+          selectedAddons.push("• " + inp.dataset.title);
+        }
+      });
+
+      let summary = `✨ انتخاب پروپوزال فروشگاه Arasi Cosmetics ✨\n\n`;
+      summary += `👤 کارفرما: ${clientName}\n`;
+      summary += `📦 بسته انتخابی: ${pkg.name} (پایه: ${formatPrice(pkg.basePrice)})\n`;
+      if (selectedAddons.length > 0) {
+        summary += `\n⚙️ تنظیمات و افزودنی‌ها:\n${selectedAddons.join("\n")}\n`;
+      }
+      summary += `\n💰 مبلغ نهایی تخمینی: ${formatPrice(total)}\n`;
+      if (clientNote) {
+        summary += `\n📝 توضیحات: ${clientNote}\n`;
+      }
+      summary += `\nلطفاً نسخه نهایی قرارداد را بر اساس این انتخاب تنظیم بفرمایید.`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      }
+
+      if (DEVELOPER_USERNAME && DEVELOPER_USERNAME !== "YOUR_TELEGRAM_USERNAME") {
+        const url = `https://t.me/${DEVELOPER_USERNAME}?text=${encodeURIComponent(summary)}`;
+        if (tg && tg.openTelegramLink) {
+          tg.openTelegramLink(url);
+        } else {
+          window.open(url, "_blank");
+        }
+      } else {
+        showToast("خلاصه انتخاب کپی شد! (لطفاً آیدی تلگرام مجری را در کد تنظیم کنید)");
+      }
+    }
+
+    // Init
+    renderAddons();
+    calculateTotal();
+  </script>
+</body>
+</html>

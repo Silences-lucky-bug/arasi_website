@@ -1,0 +1,6 @@
+{
+  "name": "پیشنهاد طراحی فروشگاه Arasi Cosmetics",
+  "description": "پروپوزال تعاملی و مقایسه بسته‌های طراحی فروشگاه اینترنتی اختصاصی Arasi Cosmetics با پالت رنگی شامپاین، طلایی آنتیک، برگاندی، شرابی و اسپرسو.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
