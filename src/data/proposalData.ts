@@ -3,7 +3,7 @@ import studioSerum from '../assets/images/studio_new_minimal_serum_1798211613056
 import campaignScene from '../assets/images/campaign_new_dark_marble_1798211613908.jpg';
 import swatchMacro from '../assets/images/swatch_new_velvet_texture_1798211613894.jpg';
 
-export const DEVELOPER_USERNAME = 'YOUR_TELEGRAM_USERNAME';
+export const DEVELOPER_USERNAME = 'im_white_00';
 
 export const IMAGES = {
   hero3D,
