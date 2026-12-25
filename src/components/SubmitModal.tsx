@@ -19,11 +19,12 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({
 
   if (!open) return null;
 
+  const cleanUsername = DEVELOPER_USERNAME.trim().replace(/^@+/, '');
   const hasValidUsername =
-    Boolean(DEVELOPER_USERNAME) && DEVELOPER_USERNAME !== 'YOUR_TELEGRAM_USERNAME';
+    Boolean(cleanUsername) && cleanUsername !== 'YOUR_TELEGRAM_USERNAME';
 
   const telegramHref = hasValidUsername
-    ? `https://t.me/${DEVELOPER_USERNAME}?text=${encodeURIComponent(summary)}`
+    ? `https://t.me/${encodeURIComponent(cleanUsername)}?text=${encodeURIComponent(summary)}`
     : undefined;
 
   const handleCopy = async () => {
@@ -81,33 +82,44 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({
         )}
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="btn-ivory-solid flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold whitespace-nowrap"
-          >
-            {copied ? <Check className="h-4 w-4 text-[#556149]" /> : <Copy className="h-4 w-4 text-[#6B1F27]" />}
-            <span>{copied ? 'کپی شد' : 'کپی متن سفارش'}</span>
-          </button>
-
           {telegramHref ? (
-            <a
-              href={telegramHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-burgundy flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold whitespace-nowrap"
-            >
-              <Send className="h-4 w-4" />
-              <span>باز کردن تلگرام</span>
-            </a>
+            <>
+              <a
+                href={telegramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-burgundy flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold whitespace-nowrap"
+              >
+                <Send className="h-4 w-4" />
+                <span>باز کردن چت در تلگرام</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="btn-outline-ivory flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold whitespace-nowrap"
+              >
+                {copied ? <Check className="h-4 w-4 text-[#A5B893]" /> : <Copy className="h-4 w-4" />}
+                <span>{copied ? 'کپی شد' : 'کپی متن سفارش'}</span>
+              </button>
+            </>
           ) : (
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn-burgundy flex min-h-[48px] flex-1 items-center justify-center rounded-xl px-5 text-sm font-bold whitespace-nowrap"
-            >
-              بازگشت به پروپوزال
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="btn-ivory-solid flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold whitespace-nowrap"
+              >
+                {copied ? <Check className="h-4 w-4 text-[#556149]" /> : <Copy className="h-4 w-4 text-[#6B1F27]" />}
+                <span>{copied ? 'کپی شد' : 'کپی متن سفارش'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="btn-burgundy flex min-h-[48px] flex-1 items-center justify-center rounded-xl px-5 text-sm font-bold whitespace-nowrap"
+              >
+                بازگشت به پروپوزال
+              </button>
+            </>
           )}
         </div>
       </div>

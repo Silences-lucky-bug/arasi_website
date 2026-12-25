@@ -154,43 +154,44 @@ export default function App() {
     return lines.join('\n');
   }, [activeAddonItems, clientName, clientNote, currentPkg, totalAmount]);
 
-  const handleSubmit = () => {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(summaryText).catch(() => {});
-    }
+  const cleanUsername = DEVELOPER_USERNAME.trim().replace(/^@+/, '');
+  const hasValidUsername =
+    Boolean(cleanUsername) && cleanUsername !== 'YOUR_TELEGRAM_USERNAME';
 
-    // Direct delivery to Telegram Bot only works when launched via a Reply Keyboard button
-    // (where platform is inside Telegram and initData is intentionally empty).
-    const isKeyboardLaunch = Boolean(
-      tg?.sendData &&
-        tg.platform &&
-        tg.platform !== 'unknown' &&
-        !tg.initData
+  const handleSubmit = () => {
+    const isInsideTelegram = Boolean(
+      tg && tg.platform && tg.platform !== 'unknown'
     );
 
-    if (isKeyboardLaunch && tg?.sendData) {
+    // 1. Direct delivery to Telegram Bot when launched via a Reply Keyboard button
+    // (Telegram leaves initData empty in keyboard button launches.)
+    if (isInsideTelegram && tg?.sendData && !tg.initData) {
       try {
         tg.sendData(summaryText);
         showToast('انتخاب شما به ربات ارسال شد');
         return;
       } catch {
-        // Fall through to direct link or modal if sendData is unavailable in current launch mode
+        // Fall through to pre-filled direct chat link
       }
     }
 
-    // Pre-filled direct chat link when launched via Menu Button / Direct Link (t.me/bot/app)
-    if (
-      DEVELOPER_USERNAME &&
-      DEVELOPER_USERNAME !== 'YOUR_TELEGRAM_USERNAME' &&
-      tg?.openTelegramLink
-    ) {
-      const url = `https://t.me/${DEVELOPER_USERNAME}?text=${encodeURIComponent(summaryText)}`;
-      tg.openTelegramLink(url);
-      return;
+    // 2. Pre-filled direct chat link inside Telegram Mini App (no copy/paste needed)
+    if (isInsideTelegram && hasValidUsername && tg?.openTelegramLink) {
+      try {
+        const url = `https://t.me/${encodeURIComponent(cleanUsername)}?text=${encodeURIComponent(summaryText)}`;
+        tg.openTelegramLink(url);
+        return;
+      } catch {
+        // Fall through to modal with direct link button
+      }
     }
 
+    // 3. Regular browser or fallback: open modal (only auto-copy when no username is configured)
+    if (!hasValidUsername && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(summaryText).catch(() => {});
+      showToast('خلاصه انتخاب در حافظه کپی شد');
+    }
     setModalOpen(true);
-    showToast('خلاصه انتخاب در حافظه کپی شد');
   };
 
   const navigateSection = (tab: ActiveTab, elementId?: string) => {
