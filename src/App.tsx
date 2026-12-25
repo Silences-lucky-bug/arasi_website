@@ -22,7 +22,14 @@ declare global {
       WebApp?: {
         ready: () => void;
         expand: () => void;
+        close?: () => void;
+        sendData?: (data: string) => void;
         openTelegramLink?: (url: string) => void;
+        platform?: string;
+        initData?: string;
+        initDataUnsafe?: {
+          query_id?: string;
+        };
       };
     };
   }
@@ -152,6 +159,26 @@ export default function App() {
       navigator.clipboard.writeText(summaryText).catch(() => {});
     }
 
+    // Direct delivery to Telegram Bot only works when launched via a Reply Keyboard button
+    // (where platform is inside Telegram and initData is intentionally empty).
+    const isKeyboardLaunch = Boolean(
+      tg?.sendData &&
+        tg.platform &&
+        tg.platform !== 'unknown' &&
+        !tg.initData
+    );
+
+    if (isKeyboardLaunch && tg?.sendData) {
+      try {
+        tg.sendData(summaryText);
+        showToast('انتخاب شما به ربات ارسال شد');
+        return;
+      } catch {
+        // Fall through to direct link or modal if sendData is unavailable in current launch mode
+      }
+    }
+
+    // Pre-filled direct chat link when launched via Menu Button / Direct Link (t.me/bot/app)
     if (
       DEVELOPER_USERNAME &&
       DEVELOPER_USERNAME !== 'YOUR_TELEGRAM_USERNAME' &&
