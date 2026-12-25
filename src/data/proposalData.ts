@@ -1,10 +1,15 @@
-export const DEVELOPER_USERNAME = 'im_white_00';
+import hero3D from '../assets/images/hero_3d_floating_luxury_1798211613666.jpg';
+import studioSerum from '../assets/images/studio_new_minimal_serum_1798211613056.jpg';
+import campaignScene from '../assets/images/campaign_new_dark_marble_1798211613908.jpg';
+import swatchMacro from '../assets/images/swatch_new_velvet_texture_1798211613894.jpg';
+
+export const DEVELOPER_USERNAME = 'YOUR_TELEGRAM_USERNAME';
 
 export const IMAGES = {
-  hero3D: '/src/assets/images/hero_3d_floating_luxury_1798211613666.jpg',
-  studioSerum: '/src/assets/images/studio_new_minimal_serum_1798211613056.jpg',
-  campaignScene: '/src/assets/images/campaign_new_dark_marble_1798211613908.jpg',
-  swatchMacro: '/src/assets/images/swatch_new_velvet_texture_1798211613894.jpg',
+  hero3D,
+  studioSerum,
+  campaignScene,
+  swatchMacro,
 } as const;
 
 export const LIPSTICK_SWATCHES = [
